@@ -1,11 +1,20 @@
 const fs = require("fs").promises;
-const path = require("path")
+const path = require("path");
 
-
-
-function initRepo() {
-    console.log("Inside initRepo");
-
+async function initRepo() {
+  const repoPath = path.resolve(process.cwd(), ".apnaGit");
+  const commitPath = path.join(repoPath, "commits");
+  try {
+    await fs.mkdir(repoPath, { recursive: true });
+    await fs.mkdir(commitPath, { recursive: true });
+    await fs.writeFile(
+      path.join(repoPath, "config.json"),
+      JSON.stringify({ bucket: process.env.S3_BUCKET }),
+    );
+    console.log("Repository Initialised");
+  } catch (err) {
+    console.error("Error initialising repo", err);
+  }
 }
 
-module.exports = {initRepo};
+module.exports = { initRepo };
